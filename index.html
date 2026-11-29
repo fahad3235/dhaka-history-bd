@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhaka History BD — 400+ Years of the Capital</title>
+<meta name="description" content="Offline bilingual (English/বাংলা) guide to the history of Dhaka: interactive timeline, eras, landmarks, quiz and on-this-day anniversaries.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <h1 id="appTitle">Dhaka History BD</h1>
+    <p class="tagline" id="tagline">400+ years of the capital — timeline, landmarks &amp; quiz</p>
+    <div class="top-actions">
+      <button id="langBtn" class="btn small" type="button">বাংলা</button>
+    </div>
+  </div>
+  <nav class="mainnav wrap" id="mainNav" aria-label="Sections">
+    <a href="#timeline" data-tab="timeline" class="active">Timeline</a>
+    <a href="#eras" data-tab="eras">Eras</a>
+    <a href="#landmarks" data-tab="landmarks">Landmarks</a>
+    <a href="#quiz" data-tab="quiz">Quiz</a>
+    <a href="#today" data-tab="today">On this day</a>
+    <a href="#data" data-tab="data">Data</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="tab-timeline" class="tab active">
+    <div class="controls">
+      <input id="tlSearch" type="search" placeholder="Search events…" aria-label="Search events">
+      <div class="chips" id="eraChips" role="group" aria-label="Filter by era"></div>
+    </div>
+    <p class="count" id="tlCount"></p>
+    <ol class="timeline" id="tlList"></ol>
+    <p class="empty" id="tlEmpty" hidden>No events match your search.</p>
+  </section>
+
+  <section id="tab-eras" class="tab">
+    <p class="intro" id="erasIntro">Five eras shaped Dhaka. Open one to see its events.</p>
+    <div class="era-grid" id="eraGrid"></div>
+  </section>
+
+  <section id="tab-landmarks" class="tab">
+    <div class="controls">
+      <input id="lmSearch" type="search" placeholder="Search landmarks…" aria-label="Search landmarks">
+      <select id="lmEra" aria-label="Filter landmarks by era"></select>
+    </div>
+    <p class="count" id="lmCount"></p>
+    <p class="visited-line" id="visitedLine"></p>
+    <div class="lm-grid" id="lmGrid"></div>
+    <p class="empty" id="lmEmpty" hidden>No landmarks match your search.</p>
+  </section>
+
+  <section id="tab-quiz" class="tab">
+    <p class="intro" id="quizIntro">10 questions about Dhaka\u2019s history. Your best score is saved on this device.</p>
+    <p class="count" id="quizBestLine"></p>
+    <div id="quizBox">
+      <button id="quizStartBtn" class="btn primary" type="button">Start quiz</button>
+    </div>
+  </section>
+
+  <section id="tab-today" class="tab">
+    <p class="count" id="todayDate"></p>
+    <div id="todayList"></div>
+    <p class="intro" id="todayNote"></p>
+  </section>
+
+  <section id="tab-data" class="tab">
+    <h2 id="dataTitle">Your data</h2>
+    <p class="intro" id="dataIntro">Visited landmarks, quiz best score and language live only in this browser (localStorage). Export a backup, or import one from another device.</p>
+    <div class="data-actions">
+      <button id="dataExport" class="btn" type="button">Export JSON</button>
+      <label class="btn" for="dataFile">Import JSON</label>
+      <input id="dataFile" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p class="msg" id="dataMsg" role="status"></p>
+    <div class="danger">
+      <h3 id="eraseTitle">Erase all data</h3>
+      <p id="eraseText">Removes visited landmarks, quiz scores and language choice from this browser.</p>
+      <button id="dataErase" class="btn danger-btn" type="button">Erase everything</button>
+    </div>
+    <p class="msg" id="eraseMsg" role="status"></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p id="sourcesLine">Sources: Wikipedia “History of Dhaka” &amp; “Timeline of Dhaka”, Banglapedia (Shaheed Minar), Daily Star, BRAC Otithi. Dates were web-verified on 2026-11-29; where scholars differ (e.g. 1608 vs 1610 for the capital), the app says so.</p>
+  <p id="disclaimer">Offline study guide — not an official history publication. Landmark opening hours and entry fees change; check locally before visiting. No personal data leaves your device.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
